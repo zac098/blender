@@ -318,7 +318,8 @@ def build_materials():
     wave.inputs["Scale"].default_value = 3.0; wave.inputs["Distortion"].default_value = 2.0
     nt.links.new(vec, wave.inputs["Vector"])
     nt.links.new(bump(nt, wave.outputs["Fac"], 0.3), b.inputs["Normal"])
-    nt.links.new(add_snow(nt, b.outputs[0], 0.56, 0.1, 0.95, 0.35), out.inputs["Surface"])
+    # cobertura quase total, com falhas pequenas (ruido fino) em vez de manchas grandes
+    nt.links.new(add_snow(nt, b.outputs[0], 0.5, 0.06, 0.55, 1.3), out.inputs["Surface"])
 
     # --- Janelas
     m, nt, out = new_mat("Janela_Acesa"); MATS["Janela_Acesa"] = m
@@ -1126,7 +1127,7 @@ if "--glb" in argv:
                               export_cameras=False, export_lights=False)
 
 PRESETS = {
-    "preview": {"hero": (640, 360, 24), "map": (600, 600, 16), "street": (640, 360, 24)},
+    "preview": {"hero": (960, 540, 32), "map": (600, 600, 16), "street": (640, 360, 24)},
     "final": {"hero": (1920, 1080, 160), "map": (1800, 1800, 96), "street": (1920, 1080, 160)},
 }
 cams = {"hero": cam_hero, "map": cam_map, "street": cam_street}
