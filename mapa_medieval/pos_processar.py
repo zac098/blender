@@ -46,12 +46,16 @@ for shot, strength in (("hero", 5), ("street", 6), ("map", 4)):
     f_lbl = ImageFont.truetype(FONT, int(W * 0.022))
     f_title = ImageFont.truetype(FONT, int(W * 0.034))
     f_small = ImageFont.truetype(FONT, int(W * 0.016))
+    acentos = {"Portao": "Portão", "Praca": "Praça"}
+    abaixo = {"Ponte", "Igreja"}  # rotulos desenhados abaixo do ponto para nao colidir com vizinhos
     for name, x, y in data["labels"]:
         px, py = to_px(x, y)
         r = W * 0.005
         d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 236, 200, 255), outline=(20, 15, 10, 255), width=2)
-        d.text((px, py - r * 2.2), name, font=f_lbl, anchor="ms", fill=(255, 244, 225, 255),
-               stroke_width=max(2, W // 500), stroke_fill=(25, 18, 12, 230))
+        txt = " ".join(acentos.get(w, w) for w in name.split())
+        below = name in abaixo
+        d.text((px, py + r * 2.2) if below else (px, py - r * 2.2), txt, font=f_lbl, anchor="mt" if below else "ms",
+               fill=(255, 244, 225, 255), stroke_width=max(2, W // 500), stroke_fill=(25, 18, 12, 230))
     # titulo
     d.rectangle((0, 0, W, H * 0.06), fill=(15, 12, 10, 150))
     d.text((W * 0.02, H * 0.03), "Cidade Murada de Inverno", font=f_title, anchor="lm", fill=(245, 236, 220, 255))
